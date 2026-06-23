@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardenglitz</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #F8F1E9;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: #E8DCCF;
+        }
+
+        /* Style Tambahan untuk Tab Menu Kotak */
+        .nav-box {
+            border: 2px solid #9B7A50;
+            color: #9B7A50;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-box:hover {
+            background-color: #9B7A50;
+            color: #F8F1E9;
+        }
+
+        .carousel-item img {
+            height: 550px;
+            object-fit: cover;
+            filter: brightness(70%);
+        }
+
+        .carousel-caption {
+            bottom: 35%;
+        }
+
+        .carousel-caption h1 {
+            font-size: 60px;
+            font-weight: bold;
+        }
+
+        .carousel-caption p {
+            font-size: 22px;
+        }
+
+        .hero-title {
+            color: #9B7A50;
+            font-weight: bold;
+            font-size: 60px;
+        }
+
+        .section-title {
+            color: #9B7A50;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .btn-custom {
+            background-color: #D4B08A;
+            color: white;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            background-color: #BE9A73;
+            color: white;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border-radius: 15px;
+            height: 100%;
+        }
+
+        .card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .card-body {
+            text-align: center;
+            padding: 20px;
+            min-height: 170px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-title {
+            font-weight: bold;
+            color: #9B7A50;
+        }
+
+        .keunggulan {
+            background: #E8DCCF;
+            padding: 60px 0;
+        }
+
+        .icon {
+            font-size: 45px;
+            color: #9B7A50;
+            margin-bottom: 15px;
+        }
+
+        /* ===== Tambahan untuk section baru ===== */
+
+        .testimoni-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px 25px;
+            height: 100%;
+        }
+
+        .testimoni-card .quote-icon {
+            color: #D4B08A;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .testimoni-card p.isi {
+            font-style: italic;
+            color: #555;
+            min-height: 90px;
+        }
+
+        .testimoni-foto {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+            border: 2px solid #D4B08A;
+        }
+
+        .nama-testimoni {
+            font-weight: bold;
+            color: #9B7A50;
+            margin-bottom: 0;
+        }
+
+        .rating-bintang {
+            color: #D4AF37;
+            font-size: 14px;
+        }
+
+        .team-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px 15px 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .team-foto {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 18px;
+            border: 4px solid #E8DCCF;
+            display: block;
+        }
+
+        .team-card h5 {
+            color: #9B7A50;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .team-role {
+            color: #BE9A73;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .team-sosmed a {
+            color: #9B7A50;
+            margin: 0 6px;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .team-sosmed a:hover {
+            color: #BE9A73;
+        }
+
+        .kontak-section {
+            background: #E8DCCF;
+            padding: 70px 0;
+        }
+
+        .kontak-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .kontak-info-item i {
+            font-size: 22px;
+            color: #9B7A50;
+            width: 40px;
+        }
+
+        .form-kontak .form-control {
+            border: 1px solid #D4B08A;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .form-kontak .form-control:focus {
+            border-color: #9B7A50;
+            box-shadow: 0 0 0 0.2rem rgba(155, 122, 80, 0.2);
+        }
+
+        .accordion-button {
+            font-weight: bold;
+            color: #9B7A50;
+            background-color: #fff;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: #fff;
+            background-color: #D4B08A;
+        }
+
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.2rem rgba(155, 122, 80, 0.2);
+        }
+
+        .accordion-item {
+            border: 1px solid #E8DCCF;
+            border-radius: 10px !important;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        footer.site-footer {
+            background-color: #9B7A50;
+            color: #F8F1E9;
+            padding: 50px 0 20px;
+        }
+
+        footer.site-footer h5 {
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        footer.site-footer a {
+            color: #F8F1E9;
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        footer.site-footer a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        footer.site-footer .footer-sosmed a {
+            display: inline-block;
+            width: 38px;
+            height: 38px;
+            line-height: 38px;
+            text-align: center;
+            border: 1px solid #F8F1E9;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        footer.site-footer .footer-bottom {
+            border-top: 1px solid rgba(248, 241, 233, 0.3);
+            margin-top: 30px;
+            padding-top: 15px;
+            font-size: 13px;
+            text-align: center;
+            opacity: 0.85;
+        }
+
+        .wa-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: #fff;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            z-index: 999;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" style="color: #9B7A50;" href="#">
+                Gardenglitz
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto d-flex gap-2 mt-3 mt-lg-0">
+                    <a class="nav-box text-center" href="#">Beranda</a>
+                    <a class="nav-box text-center" href="#testimoni">Testimoni</a>
+                    <a class="nav-box text-center" href="#team">Team</a>
+                    <a class="nav-box text-center" href="#kontak">Kontak</a>
+                    <a class="nav-box text-center" href="#faq">FaQ</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carousel -->
+    <div id="carouselBouquet" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselBouquet" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#carouselBouquet" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#carouselBouquet" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="pin.jpg" class="d-block w-100">
+                <div class="carousel-caption">
+                    <h1>Gardenglitz</h1>
+                    <p>Buket cantik untuk setiap momen spesial.</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="kawat bulu.jpg" class="d-block w-100">
+                <div class="carousel-caption">
+                    <h1>Buket Kawat Bulu</h1>
+                    <p>Rayakan kelulusan dengan hadiah terbaik.</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="fresh.jpg" class="d-block w-100">
+                <div class="carousel-caption">
+                    <h1>fresh flower buket</h1>
+                    <p>Desain sesuai keinginan pelanggan.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselBouquet" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselBouquet" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+    <!-- Hero text -->
+    <section class="container text-center py-5">
+        <h1 class="hero-title">
+            Selamat Datang di Gardenglitz
+        </h1>
+        <p class="lead">
+            Gardenglitz menyediakan berbagai jenis buket kawat bulu,
+            buket pita satin, buket uang, dan buket buah dengan desain
+            elegan, unik, dan harga terjangkau.
+        </p>
+        <a href="#produk" class="btn btn-custom btn-lg">
+            Lihat Produk
+        </a>
+    </section>
+
+    <!-- Produk -->
+    <section id="produk" class="container py-5">
+        <h2 class="text-center section-title">
+            Produk Kami
+        </h2>
+
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="ungu.jpg" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5>Buket Kawat Bulu</h5>
+                        <p>Buket bunga kawat bulu dengan desain unik dan tahan lama.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="satin.jpg" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5>Buket Pita Satin</h5>
+                        <p>Rangkaian mawar pita satin yang elegan dan mewah.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="uang.jpg" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5>Buket Uang</h5>
+                        <p>Buket uang kreatif yang memadukan keindahan dan nilai hadiah.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="buah.jpg" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5>Buket Buah</h5>
+                        <p>Buket buah segar yang cantik dan menyehatkan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section class="keunggulan">
+        <div class="container text-center">
+            <h2 class="section-title">Kenapa Pilih Gardenglitz?</h2>
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <i class="fa-solid fa-leaf icon"></i>
+                    <h5>Bahan Berkualitas</h5>
+                    <p>Setiap buket dibuat dari bahan pilihan yang rapi dan tahan lama.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <i class="fa-solid fa-palette icon"></i>
+                    <h5>Desain Custom</h5>
+                    <p>Bisa disesuaikan dengan warna, tema, dan budget kamu.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <i class="fa-solid fa-truck-fast icon"></i>
+                    <h5>Pengiriman Cepat</h5>
+                    <p>Pesanan dikerjakan dan dikirim tepat waktu untuk momen spesialmu.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <i class="fa-solid fa-tag icon"></i>
+                    <h5>Harga Terjangkau</h5>
+                    <p>Kualitas premium dengan harga yang ramah di kantong.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section id="testimoni" class="container py-5">
+        <h2 class="text-center section-title">Apa Kata Mereka</h2>
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+                <div class="testimoni-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="isi">"Buket kawat bulunya rapi banget dan tahan lama, dipakai untuk wisuda adik aku jadi makin berkesan."</p>
+                    <div class="d-flex align-items-center mt-3">
+                        <img src="testi1.jpg" class="testimoni-foto" alt="Foto Anisa">
+                        <div>
+                            <p class="nama-testimoni">Anisa Putri</p>
+                            <div class="rating-bintang">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="testimoni-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="isi">"Pesan buket uang untuk acara nikahan, hasilnya elegan dan sesuai request. Pelayanannya juga ramah."</p>
+                    <div class="d-flex align-items-center mt-3">
+                        <img src="testi2.jpg" class="testimoni-foto" alt="Foto Bagas">
+                        <div>
+                            <p class="nama-testimoni">Bagas Saputra</p>
+                            <div class="rating-bintang">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="testimoni-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="isi">"Buket buahnya fresh dan cantik banget pas datang, dikemas rapi. Pasti order lagi untuk acara lain."</p>
+                    <div class="d-flex align-items-center mt-3">
+                        <img src="testi3.jpg" class="testimoni-foto" alt="Foto Citra">
+                        <div>
+                            <p class="nama-testimoni">Citra Dewi</p>
+                            <div class="rating-bintang">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="container py-5">
+        <h2 class="text-center section-title">Tim Kami</h2>
+        <p class="text-center mb-5" style="color:#777;">
+            Orang-orang kreatif di balik setiap rangkaian bunga Gardenglitz.
+        </p>
+        <div class="row">
+
+            <div class="col-md-3 mb-4">
+                <div class="team-card">
+                    <img src="team1.jpg" class="team-foto" alt="Foto Founder">
+                    <h5>Sari Melati</h5>
+                    <p class="team-role">Founder & Florist</p>
+                    <div class="team-sosmed">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <div class="team-card">
+                    <img src="team2.jpg" class="team-foto" alt="Foto Desainer">
+                    <h5>Rizky Aditya</h5>
+                    <p class="team-role">Desainer Buket</p>
+                    <div class="team-sosmed">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <div class="team-card">
+                    <img src="team3.jpg" class="team-foto" alt="Foto Admin">
+                    <h5>Nadia Putri</h5>
+                    <p class="team-role">Admin & Customer Care</p>
+                    <div class="team-sosmed">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <div class="team-card">
+                    <img src="team4.jpg" class="team-foto" alt="Foto Kurir">
+                    <h5>Fajar Hidayat</h5>
+                    <p class="team-role">Pengiriman</p>
+                    <div class="team-sosmed">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="kontak-section">
+        <div class="container">
+            <h2 class="text-center section-title">Hubungi Kami</h2>
+            <div class="row align-items-start mt-4">
+
+                <div class="col-md-5 mb-4">
+                    <div class="kontak-info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong>Alamat</strong><br>
+                            Jl. Mawar Indah No. 12, Jakarta Selatan
+                        </div>
+                    </div>
+                    <div class="kontak-info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <strong>Telepon / WhatsApp</strong><br>
+                            +62 812-3456-7890
+                        </div>
+                    </div>
+                    <div class="kontak-info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong><br>
+                            halo@gardenglitz.com
+                        </div>
+                    </div>
+                    <div class="kontak-info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <strong>Jam Operasional</strong><br>
+                            Setiap hari, 08.00 – 21.00 WIB
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7 mb-4">
+                    <form class="form-kontak">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Nama Lengkap" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="tel" class="form-control" placeholder="No. WhatsApp" required>
+                            </div>
+                        </div>
+                        <input type="email" class="form-control" placeholder="Email" required>
+                        <textarea class="form-control" rows="4" placeholder="Tulis pesan atau request buketmu di sini..." required></textarea>
+                        <button type="submit" class="btn btn-custom px-4">Kirim Pesan</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container py-5">
+        <h2 class="text-center section-title">Pertanyaan yang Sering Diajukan</h2>
+
+        <div class="accordion mx-auto" style="max-width: 800px;" id="faqAccordion">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        Berapa lama waktu pengerjaan buket?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Untuk buket reguler, waktu pengerjaan sekitar 1–2 hari. Untuk desain custom atau pesanan dalam jumlah besar, mohon pesan minimal 3 hari sebelum tanggal pengiriman.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                        Apakah bisa request desain dan warna sendiri?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Tentu! Kamu bisa memilih warna, jenis bunga, dan pita sesuai keinginan. Tim kami akan membantu menyesuaikan dengan budget dan tema acaramu.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        Apakah Gardenglitz melayani pengiriman ke luar kota?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Saat ini kami fokus melayani area Jakarta dan sekitarnya untuk menjaga kesegaran buket. Untuk luar kota, silakan hubungi kami terlebih dahulu untuk pengecekan ketersediaan jasa kirim.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                        Bagaimana cara melakukan pemesanan?
+                    </button>
+                </h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Kamu bisa mengisi formulir di bagian Kontak, atau menghubungi kami langsung lewat WhatsApp. Tim kami akan membalas dengan rincian harga dan opsi desain.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                        Apa metode pembayaran yang diterima?
+                    </button>
+                </h2>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Kami menerima pembayaran melalui transfer bank dan e-wallet. Untuk pesanan custom, biasanya diperlukan DP sebesar 50% di awal.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Gardenglitz</h5>
+                    <p>Buket cantik untuk setiap momen spesial. Dibuat dengan hati, dikirim dengan cinta.</p>
+                    <div class="footer-sosmed mt-3">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h5>Menu</h5>
+                    <p><a href="#produk">Produk</a></p>
+                    <p><a href="#testimoni">Testimoni</a></p>
+                    <p><a href="#team">Team</a></p>
+                    <p><a href="#faq">FaQ</a></p>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <h5>Kontak</h5>
+                    <p><i class="fa-solid fa-location-dot me-2"></i>Jl. Mawar Indah No. 12, Jakarta Selatan</p>
+                    <p><i class="fa-solid fa-phone me-2"></i>+62 812-3456-7890</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i>halo@gardenglitz.com</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2026 Gardenglitz. Semua hak dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tombol WhatsApp Mengambang -->
+    <a href="https://wa.me/6281234567890" class="wa-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
